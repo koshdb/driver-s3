@@ -1,6 +1,6 @@
 [package]
 name = "kosh-driver-s3"
-version = "0.6.3"
+version = "0.6.4"
 description = "S3 adapter for Kosh"
 edition = "2024"
 authors = ["Amit Anand"]
