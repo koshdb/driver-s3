@@ -18,6 +18,15 @@ For a connection with prefix `reports/`, open **objects** and page through the r
 
 Use a JSON string to preserve leading or trailing spaces. The driver issues read requests only and refuses redirects. Connecting makes a small list request. Listings use continuation tokens and fetch up to 1,000 keys per page. Requests, retrieval, transfer and optional audit logging can incur charges. To audit object reads in AWS, configure [CloudTrail data events](https://docs.aws.amazon.com/AmazonS3/latest/userguide/cloudtrail-logging-s3-info.html) for the relevant bucket. Treat keys and query history as potentially sensitive.
 
+## Folder and range commands on the development branch
+
+Use the matching desktop and worker builds. The published 0.6.3 worker supports the original `LIST` and `GET` commands.
+
+* `BROWSE {"prefix":"2026/"}` lists immediate children of `reports/2026/`. Start at the configured prefix with `{"prefix":""}`. The columns are kind, full key, size, modification time and ETag. When `has_more` is true, pass the first response message back as `cursor` with the same prefix.
+* `READ {"key":"reports/2026/photo.jpg","offset":0,"length":65536,"etag":"\"v1\""}` reads a byte range. Use the exact ETag from the listing, including quotes, for all reads of the same file. Refresh after an object change. The offset is zero-based and the length must be between 1 and 262144 bytes. The result is one binary cell.
+
+The browser, table and console share a serialized HTTP client. Opening a folder does not fetch its files. Only opening a preview or playing media requests object bytes.
+
 ## Develop and test
 
 Use stable Rust and the checked-in lockfile.
